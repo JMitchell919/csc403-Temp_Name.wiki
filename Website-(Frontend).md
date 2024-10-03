@@ -23,11 +23,7 @@ here. `/css`
 ### .js
 - Javascript. js is what does the logic behind the website's functions. It's responsible for multiple things from getting text from inputs, keeping track of log in status, to serving the posts on the home page. `/js`
 
-The file structure for the website is located within the `src` directory. In it are pages, css and js directories for holding the respective pages, styles and scripts that each page needs. Each page's styles and scripts are named the same. Ex: index.html's styles are in `/css/index.css` and its scripts are in `/js/index.js`.
-
-Because the pages share some similar elements (such as the header and footer), they require similar code. Instead of duplicating this across each instance these elements are needed, these elements are stored in separate files which can be used (and overwritten if needed) in any page they are needed. This cuts down on project size and allows for a single change to these files for it to take effect anywhere where this method is used. 
-
-The only .html file used in this way is footer.html. The header would be another good candidate to use this method but since the header changes from page to page, it is more complex and not as needed. However, since the styles used throughout the site for the header (and footer) are consistent, a styles.css is used and shared between the pages. These are found in `/components`.
+The file structure for the website is located within the `src` directory. In it are pages, css, and js directories for holding the respective pages, styles and scripts that each page needs. Each page's styles and scripts are named the same. Ex: index.html's styles are in `/css/index.css` and its scripts are in `/js/index.js`.
 
 ## .html design
 Each page is in three parts; the header, the main, and the footer, all of which are contained in a wrapper that make up the body of the html.
@@ -60,6 +56,8 @@ main {
     flex: 1;
 }
 ```
+Because the pages share some similar elements (such as the header and footer), they require similar code. Instead of duplicating this across each instance these elements are needed, these elements are stored in separate files which can be used (and overwritten if needed) in any page they are needed. This cuts down on project size and allows for a single change to these files for it to take effect anywhere where this method is used. The only .html file used in this way is footer.html and can be found in `components/pages`. The header would be another good candidate to use this method but since the header changes from page to page, it is more complex and not as needed.
+
 ## .css design
 A color palette needs to be decided to tie the different elements together across the different page in order to achieve a premium and satisfying feel. [coolers](https://coolors.co) was used for this purpose. The color palette chosen is the following along with where each color is used:
 
@@ -81,9 +79,10 @@ A color palette needs to be decided to tie the different elements together acros
 #FFA680 (Atomic tangerine)
 - Hovered buttons, Links
 
-> This palette on cooler can be found [here](https://coolors.co/2d3142-4f5d75-7e8695-ffffff-ef8354-ffa680)
+> This palette on coolers can be found [here](https://coolors.co/2d3142-4f5d75-7e8695-ffffff-ef8354-ffa680)
 
-Since these colors are used across the pages, they are found in `/components/css/styles.css` and use `:root` to declare global variables.
+Since this palette and other styles are used throughout the site are consistent, a styles.css is used and shared between the pages, similar to the same method for shared html components. These are equivalently found in `/components/css`. The `:root` selector is used to declare global variables.
+
 ```css
 :root {
     --bg-color: #2D3142;
@@ -95,3 +94,4 @@ Since these colors are used across the pages, they are found in `/components/css
 }
 ```
 > The variable names were chosen before their use was finalized.
+
