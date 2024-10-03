@@ -5,7 +5,7 @@ On the topic of server hosting, the current (and foreseeable) versions of this p
 
 The website currently consists of 4 pages:
 - Home (index)
-  - The landing page and where the user's feed we be served. The user also has access buttons to register, log in, log out, and create a post.
+  - The landing page and where the user's feed we be served. The user also has access buttons in the header to register, log in, log out, and create a post.
 - Register (register)
   - Currently not functional as of writing, the user can enter their username, password, and phone number to create an account.
 - Log in (login)
