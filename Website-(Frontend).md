@@ -13,7 +13,7 @@ The website currently consists of 4 pages:
 - Post (post)
   - Create a post containing text and optional pictures (not yet supported). This will be sent to the database along with other information (user info, location) and will be available to be seen in other users' feed. 
 
-# Under the hood.
+# Under the hood
 The site is constructed from three different files types: .html, .css, and .js.
 ### .html
 - Hypertext Markup Language. html is what makes up the structure of the website. Elements are created and structured here.
@@ -29,7 +29,7 @@ Because the pages share some similar elements (such as the header and footer), t
 
 The only .html file used in this way is footer.html. The header would be another good candidate to use this method but since the header changes from page to page, it is more complex and not as needed. However, the styles used throughout the site for the header (and footer) are consistent, a styles.css is used.
 
-# Design
+## .html design
 Each page is in three parts; the header, the main, and the footer, all of which are contained in a wrapper that make up the body of the html.
 ```html
 <body>
@@ -46,7 +46,7 @@ Each page is in three parts; the header, the main, and the footer, all of which 
     </div>
 </body>
 ```
-This is so that the body element takes up 100% of the content within it, the wrapper element is always at least 1 screen height in height, and the main element will vertically stretch to make that possible. 
+This is so that the body element takes up 100% of the content within it, the wrapper element is always at least 1 screen height in height, and the main element will vertically stretch to make that possible. This creates an effect where the header is always at the top and the footer is at the bottom, even in the absence of content in the main since it will stretch to satisfy the minimum screen height of the wrapper.
 ```css
 body {
     height: 100%;
@@ -60,3 +60,25 @@ main {
     flex: 1;
 }
 ```
+## .css design
+A color palette needs to be decided to tie the different elements together across the different page in order to achieve a premium and satisfying feel. [coolers](https://coolors.co) was used for this purpose. The color palette chosen is the following along with where each color is used:
+
+#2D3142 (Gunmetal)
+- Background
+
+#4F5D75 (Payne's gray)
+- Header, Sections, Footer
+
+#7E8695 (Slate gray)
+- Location outline, Input fields
+
+#FFFFFF (White)
+- Text
+
+#EF8354 (Choral)
+- Buttons, Footer categories
+
+#FFA680 (Atomic tangerine)
+- Hovered buttons, Links
+
+https://coolors.co/2d3142-4f5d75-7e8695-ffffff-ef8354-ffa680
