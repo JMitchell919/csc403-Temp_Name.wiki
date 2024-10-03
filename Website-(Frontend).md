@@ -28,3 +28,35 @@ The file structure for the website is located within the src directory. In it is
 Because the pages share some similar elements (such as the header and footer), they require similar code. Instead of duplicating this across each instance these elements are needed, these elements are stored in separate .html and .css files which can be used (and overwritten if needed) in any page they are needed. This cuts down on project size and allows for a single change to these files for it to take effect anywhere where this method is used.
 
 The only .html file used in this way is footer.html. The header would be another good candidate to use this method but since the header changes from page to page, it is more complex and not as needed. However, the styles used throughout the site for the header (and footer) are consistent, a styles.css is used.
+
+# Design
+Each page is in three parts; the header, the main, and the footer, all of which are contained in a wrapper that make up the body of the html.
+```html
+<body>
+    <div class="wrapper">
+        <header>
+            ...
+        </header>
+        <main>
+            ...
+        </main>
+        <footer>
+            ...
+        </footer>
+    </div>
+</body>
+```
+This is so that the body (and html) element takes up 100% of the content within it, the wrapper element is always at least 1 screen height in height, and the main element will vertically stretch to make that possible. 
+```css
+html, body {
+    height: 100%;
+}
+
+.wrapper {
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+```
