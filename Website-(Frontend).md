@@ -46,9 +46,9 @@ Each page is in three parts; the header, the main, and the footer, all of which 
     </div>
 </body>
 ```
-This is so that the body (and html) element takes up 100% of the content within it, the wrapper element is always at least 1 screen height in height, and the main element will vertically stretch to make that possible. 
+This is so that the body element takes up 100% of the content within it, the wrapper element is always at least 1 screen height in height, and the main element will vertically stretch to make that possible. 
 ```css
-html, body {
+body {
     height: 100%;
 }
 
