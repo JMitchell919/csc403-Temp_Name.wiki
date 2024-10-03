@@ -12,3 +12,19 @@ The website currently consists of 4 pages:
   - Currently not functional as of writing, the user can enter their username and password to log into their account. Users will be alerted upon entering invalid credentials. The default account for testing has the credentials 'user' and 'password' for the respective username and password.
 - Post (post)
   - Create a post containing text and optional pictures (not yet supported). This will be sent to the database along with other information (user info, location) and will be available to be seen in other users' feed. 
+
+# Under the hood.
+The site is constructed from three different files types: .html, .css, and .js.
+### .html
+- Hypertext Markup Language. html is what makes up the structure of the website. Elements are created and structured here.
+### .css
+- Cascading Style Sheets. css makes the elements created in html look good. Elements are positioned, colored and styled 
+here.
+### .js
+- Javascript. js is what does the logic behind the website's functions. It's responsible for multiple things from getting text from inputs, keeping track of log in status, to serving the posts on the home page.
+
+The file structure for the website is located within the src directory. In it is the .html for each page along with a css and js directory for holding the styles and scripts that each page needs. Each page's styles and scripts are named the same. Ex: index.html's styles are in css/index.css and its scripts are in js/index.js.
+
+Because the pages share some similar elements (such as the header and footer), they require similar code. Instead of duplicating this across each instance these elements are needed, these elements are stored in separate .html and .css files which can be used (and overwritten if needed) in any page they are needed. This cuts down on project size and allows for a single change to these files for it to take effect anywhere where this method is used.
+
+The only .html file used in this way is footer.html. The header would be another good candidate to use this method but since the header changes from page to page, it is more complex and not as needed. However, the styles used throughout the site for the header (and footer) are consistent, a styles.css is used.
