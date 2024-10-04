@@ -122,3 +122,12 @@ Since this palette and other styles are used throughout the site are consistent,
 ```
 > The variable names were chosen before their use was finalized.
 
+## .js design
+Post
+    template
+    required data
+
+Login
+    default
+
+Register
