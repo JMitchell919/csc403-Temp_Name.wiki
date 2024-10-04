@@ -24,6 +24,33 @@ here. `/css`
 - Javascript. js is what does the logic behind the website's functions. It's responsible for multiple things from getting text from inputs, keeping track of log in status, to serving the posts on the home page. `/js`
 
 The file structure for the website is located within the `src` directory. In it are pages, css, and js directories for holding the respective pages, styles and scripts that each page needs. Each page's styles and scripts are named the same. Ex: index.html's styles are in `/css/index.css` and its scripts are in `/js/index.js`.
+```
+/src
+│
+├── /pages             # HTML pages
+│   ├── index.html
+│   └── ...
+│
+├── /css               # Stylesheets
+│   ├── styles.css
+│   ├── index.css
+│   └── ...
+│
+├── /js                # JavaScript files
+│   ├── index.js 
+│   └── ...
+│
+├── /components        # Reusable UI components (header, footer)
+│   ├── footer.html
+│   └── ...
+│
+├── /assets            # Static assets like images, fonts, and icons
+│   ├── /images
+│   ├── /fonts
+│   └── /icons
+│
+└── server.py          # Executable server file
+```
 
 ## .html design
 Each page is in three parts; the header, the main, and the footer, all of which are contained in a wrapper that make up the body of the html.
