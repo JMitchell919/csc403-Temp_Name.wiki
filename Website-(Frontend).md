@@ -131,6 +131,8 @@ Since this palette and other styles are used throughout the site are consistent,
 > The variable names were chosen before their use was finalized.
 
 Some outside resources are used:
+- [Brand Mark](https://app.brandmark.io/v3/) for logo.
+  - The logo on the right side of the header was generated and edited in Brand Mark, then cleaned up in Photoshop.
 - [Font Awsome](https://fontawesome.com) for icons.
   - Like, dislike, comment icons for the buttons under each post. (Found in the template of the `createPost()` function in `index.js`)
 - [Transparent Textures](transparenttextures.com) for background.
