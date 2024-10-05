@@ -12,5 +12,5 @@ to launch the server on `http://localhost:3000`.
 
 > plans to configure port and database location
 
-## Database Hosting.
+## Hosting Database.
 > Steps for hosting
