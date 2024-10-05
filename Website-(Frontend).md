@@ -141,6 +141,36 @@ Post
     template
     required data
 
+
+Because the Lochyl is a social media site, users must have the ability to see others' posts and create their own. In order for each post to appear on the home page, a template must be used so that each post's data can be inserted into the template to form a valid html element to be displayed on the home page.
+
+This process is done in `index.js`, specifically in the `createPost(postData)` function. It creates a new div element, `postDiv`, and assigns it a 'post' class. It also attaches a 'data-post-id' attribute that stores the post's id. 
+```javascript
+const postDiv = document.createElement('div');
+postDiv.classList.add('post');
+postDiv.setAttribute('data-post-id', postData.id);
+```
+Immediately after, `postDiv`'s inner html is set to the following html template and is filled out with `postData`'s properties using template literals. 
+
+`createPost(postData)` requires that `postData` be an object with the following schema:
+```json
+{
+    "id": "integer",
+    "username": "string",
+    "profilePic": "string",  // URL
+    "location": "string",
+    "date": "string",  // Typically in YYYY-MM-DD format
+    "text": "string",
+    "postPics": [
+        "string"  // Array of strings (URLs)
+    ],
+    "likeCount": "number",
+    "dislikeCount": "number",
+    "commentCount": "number"
+}
+```
+
+
 Login
     default
 
