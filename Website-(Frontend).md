@@ -94,7 +94,7 @@ main {
 Because the pages share some similar elements (such as the header and footer), they require similar code. Instead of duplicating this across each instance these elements are needed, these elements are stored in separate files which can be used (and overwritten if needed) in any page they are needed. This cuts down on project size and allows for a single change to these files for it to take effect anywhere where this method is used. The only .html file used in this way is footer.html and can be found in `components/pages`. The header would be another good candidate to use this method but since the header changes from page to page, it is more complex and not as needed.
 
 ## .css design
-A color palette needs to be decided to tie the different elements together across the different page in order to achieve a premium and satisfying feel. [coolers](https://coolors.co) was used for this purpose. The color palette chosen is the following along with where each color is used:
+A color palette needs to be decided to tie the different elements together across the different page in order to achieve a premium and satisfying feel. [coolers](https://coolors.co) was used for this purpose (discussed later). The color palette chosen is the following along with where each color is used:
 
 #2D3142 (Gunmetal)
 - Background
@@ -114,8 +114,6 @@ A color palette needs to be decided to tie the different elements together acros
 #FFA680 (Atomic tangerine)
 - Hovered buttons, Links
 
-> This palette on coolers can be found [here](https://coolors.co/2d3142-4f5d75-7e8695-ffffff-ef8354-ffa680)
-
 Since this palette and other styles are used throughout the site are consistent, a styles.css is used and shared between the pages, similar to the same method for shared html components. These are equivalently found in `/components/css`. The `:root` selector is used to declare global variables.
 
 ```css
@@ -131,8 +129,10 @@ Since this palette and other styles are used throughout the site are consistent,
 > The variable names were chosen before their use was finalized.
 
 Some outside resources are used:
+- [coolors](https://coolors.co) for color palette.
+  - As mentioned before, the colors that are used throughout the site were selected from a palette generated with coolers. [Here](https://coolors.co/2d3142-4f5d75-7e8695-ffffff-ef8354-ffa680) is the specific palette.
 - [Brand Mark](https://app.brandmark.io/v3/) for logo.
-  - The logo on the right side of the header was generated and edited in Brand Mark, then cleaned up in Photoshop.
+  - The logo on the right side of the header was generated and edited in Brand Mark, then cleaned up in Photoshop. [Here](https://app.brandmark.io/v3/#logo_data=%7B%22id%22%3A%22logo-45dde796-695b-4351-9a49-d2269f60c0a0%22%2C%22layout%22%3A1%2C%22title%22%3A%22Lochyl%22%2C%22titleFamily%22%3A%22Brandmark%20Sans%2050%20Spectrum%22%2C%22titleVariant%22%3A%22regular%22%2C%22titleColor%22%3A%5B%7B%22hex%22%3A%22%23ffffff%22%2C%22location%22%3A0%7D%2C%7B%22hex%22%3A%22%23ffa680%22%2C%22location%22%3A0.5%7D%2C%7B%22hex%22%3A%22%23ef8354%22%2C%22location%22%3A1%7D%5D%2C%22titleScale%22%3A%223.5%22%2C%22titleLetterSpace%22%3A%22-0.5%22%2C%22titleLineSpace%22%3A%221.1%22%2C%22titleBoldness%22%3A0%2C%22titleX%22%3A%220%22%2C%22titleY%22%3A0%2C%22titleAlign%22%3A%22center%22%2C%22slogan%22%3A%22%22%2C%22sloganFamily%22%3A%22Karla%22%2C%22sloganVariant%22%3A%22400%22%2C%22sloganColor%22%3A%5B%7B%22hex%22%3A%22%233a5f9c%22%7D%5D%2C%22sloganScale%22%3A1.67%2C%22sloganLetterSpace%22%3A0%2C%22sloganLineSpace%22%3A1.1%2C%22sloganBoldness%22%3A0%2C%22sloganAlign%22%3A%22center%22%2C%22sloganX%22%3A0%2C%22sloganY%22%3A0%2C%22icon%22%3A%7B%22id%22%3A%22247%22%2C%22type%22%3A%22noun%22%2C%22preview%22%3A%22https%3A%2F%2Fapp.brandmark.io%2Fnounpreview%2F247.png%22%7D%2C%22showIcon%22%3Afalse%2C%22iconScale%22%3A1.13%2C%22iconColor%22%3A%5B%7B%22hex%22%3A%22%23ffffff%22%2C%22location%22%3A0%7D%5D%2C%22iconContainer%22%3Anull%2C%22showIconContainer%22%3Afalse%2C%22iconContainerScale%22%3A1%2C%22iconContainerColor%22%3A%5B%7B%22hex%22%3A%22%23dfe7ee%22%7D%5D%2C%22iconSpace%22%3A1%2C%22iconX%22%3A%22-284%22%2C%22iconY%22%3A%22252%22%2C%22nthChar%22%3A0%2C%22container%22%3Anull%2C%22showContainer%22%3Afalse%2C%22containerScale%22%3A1%2C%22containerColor%22%3A%5B%7B%22hex%22%3A%22%23dfe7ee%22%7D%5D%2C%22containerX%22%3A0%2C%22containerY%22%3A0%2C%22backgroundColor%22%3A%5B%7B%22hex%22%3A%22%234f5d75%22%2C%22location%22%3A0%7D%5D%2C%22palette%22%3A%5B%22%23fcfcfc%22%2C%22%233a5f9c%22%2C%22%235e7eae%22%2C%22%23829ec1%22%2C%22%23a6bed4%22%5D%2C%22keywords%22%3A%5B%22circle%22%2C%22globe%20%20%22%2C%22badge%20%22%5D%7D) is the specific configuration.
 - [Font Awsome](https://fontawesome.com) for icons.
   - Like, dislike, comment icons for the buttons under each post. (Found in the template of the `createPost()` function in `index.js`)
 - [Transparent Textures](transparenttextures.com) for background.
