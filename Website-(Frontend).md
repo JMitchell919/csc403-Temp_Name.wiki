@@ -1,55 +1,63 @@
 # Overview
-The frontend of choice is a website so that the application can be used on any smartphone, laptop, or desktop that can access the internet. I (Caleb) decided against using Node.js to avoid potentially confusing my teammates even though the environment that comes with it would be much more convenient for server hosting and development. 
+The frontend of choice is a website so that the application can be used on any smartphone, laptop, or desktop that can access the internet. Hosting is 'currently' done through Node.js (see the [Hosting Website](https://github.com/JMitchell919/csc403-Temp_Name/wiki#hosting-website) page). Our current deployment is only on a local network, but given the size of our campus's network, this isn't a problem for development. Publicly hosting the site to be available for anyone on the internet 'should' be possible, but we cannot test this since none of us can publicly host.
 
-On the topic of server hosting, the current (and foreseeable) versions of this project will only work on a local network, otherwise publicly hosting both the website and the backend would be a necessity to access them from anywhere, which is something we cannot do at the moment.
-
-The website currently consists of 4 pages:
-- Home (index)
+The website currently consists of 7 pages:
+- Home
   - The landing page and where the user's feed we be served. The user also has access buttons in the header to register, log in, log out, and create a post.
 - Register (register)
   - Currently not functional as of writing, the user can enter their username, password, and phone number to create an account.
-- Log in (login)
+- Log in
   - Currently not functional as of writing, the user can enter their username and password to log into their account. Users will be alerted upon entering invalid credentials. The default account for testing has the credentials 'user' and 'password' for the respective username and password.
-- Post (post)
+- Logout
+  - This page only exists to make sure the user has logged out. It redirects the user back to the home page after 3 seconds.
+- Post
   - Create a post containing text and optional pictures (not yet supported). This will be sent to the database along with other information (user info, location) and will be available to be seen in other users' feed. 
+- Profile (wip)
+  - ...
+- Settings (wip)
+  - ...
 
 # Under the hood
 The site is constructed from three different files types: .html, .css, and .js.
 ### .html
-- Hypertext Markup Language. html is what makes up the structure of the website. Elements are created and structured here. `/pages`
+- Hypertext Markup Language. html is what makes up the structure of the website. Elements are created and structured here. 
 ### .css
 - Cascading Style Sheets. css makes the elements created in html look good. Elements are positioned, colored and styled 
-here. `/css`
+here.
 ### .js
-- Javascript. js is what does the logic behind the website's functions. It's responsible for multiple things from getting text from inputs, keeping track of log in status, to serving the posts on the home page. `/js`
+- Javascript. js is what does the logic behind the website's functions. It's responsible for multiple things from getting text from inputs, keeping track of log in status, to serving the posts on the home page.
 
-The file structure for the website is located within the `src` directory. In it are pages, css, and js directories for holding the respective pages, styles and scripts that each page needs. Each page's styles and scripts are named the same. Ex: index.html's styles are in `/css/index.css` and its scripts are in `/js/index.js`.
+The files required for the website are located within the `/web` directory. The source files are in the `/src` directory, which contains the pages, css, and js directories for holding the respective pages, styles and scripts that each page needs. Each page's styles and scripts are named the same. Ex: index.html's styles are in `/css/index.css` and its scripts are in `/js/index.js`.
 ```
-/src
+/web
+├── server.js                     # Main server file
+├── package.json                  # Package configuration
+├── /node_modules                 # Installed Node.js packages
+|   └── ...
 │
-├── /pages             # HTML pages
-│   ├── index.html
-│   └── ...
-│
-├── /css               # Stylesheets
-│   ├── styles.css
-│   ├── index.css
-│   └── ...
-│
-├── /js                # JavaScript files
-│   ├── index.js 
-│   └── ...
-│
-├── /components        # Reusable UI components (header, footer)
-│   ├── footer.html
-│   └── ...
-│
-├── /assets            # Static assets like images, fonts, and icons
-│   ├── /images
-│   ├── /fonts
-│   └── /icons
-│
-└── server.py          # Executable server file
+└── /src                          # Source files
+    ├── /pages                    # HTML pages
+    │   ├── index.html
+    │   └── ...
+    │
+    ├── /css                      # Stylesheets
+    │   ├── styles.css
+    │   ├── index.css
+    │   └── ...
+    │
+    ├── /js                       # JavaScript files
+    │   ├── index.js 
+    │   └── ...
+    │
+    ├── /components               # Reusable UI components (header, footer)
+    │   ├── header.html
+    │   ├── footer.html
+    │   └── ...
+    │
+    └── /assets                   # Static assets like images, fonts, and icons
+        ├── /images
+        ├── /fonts
+        └── /icons
 ```
 
 ## .html design
@@ -121,6 +129,12 @@ Since this palette and other styles are used throughout the site are consistent,
 }
 ```
 > The variable names were chosen before their use was finalized.
+
+Some outside resources are used:
+- [Font Awsome](https://fontawesome.com) for icons.
+  - Like, dislike, comment icons for the buttons under each post. (Found in the template of the `createPost()` function in `index.js`)
+- [Transparent Textures](transparenttextures.com) for background.
+  - The background that is consistent through out each page. (Found in the `body` element of `styles.css`)
 
 ## .js design
 Post
