@@ -19,7 +19,7 @@ node server.js
 > plans to configure port and database location
 
 ## Hosting the API.
-Hosting the Spring Boot API is done through [Maven](https://maven.apache.org). Once installed, go to the `/restservice` directory and run these commands:
+Hosting the Spring Boot API is done through [Maven](https://maven.apache.org). You also need [Java](https://www.oracle.com/java/technologies/downloads/) (any JDK distribution) version 21 or newer. Once installed, go to the `/restservice` directory and run these commands:
 
 Build the package (install dependencies and compile).
 ```
