@@ -18,5 +18,19 @@ node server.js
 
 > plans to configure port and database location
 
+## Hosting API
+Hosting the API is done through [Maven](https://maven.apache.org). Once installed, go to the `/restservice` directory and run these commands:
+
+Build the package (install dependencies and compile).
+```
+mvn clean install
+```
+
+Launch the spring boot application (`http://localhost:8080` by default)
+```
+mvn spring-boot:run
+```
+
+
 ## Hosting Database.
 > Steps for hosting
