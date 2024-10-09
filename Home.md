@@ -3,7 +3,7 @@ Welcome to the csc403-Temp_Name wiki!
 > info, about the project, developers, responsibilities
 
 # Getting Started.
-## Hosting Website.
+## Hosting the Website.
 Hosting the webserver is done through [Node.js](https://nodejs.org). Once installed, go to the `/web` directory and run these commands:
 
 Install all dependencies (express and dotenv).
@@ -18,8 +18,8 @@ node server.js
 
 > plans to configure port and database location
 
-## Hosting API
-Hosting the API is done through [Maven](https://maven.apache.org). Once installed, go to the `/restservice` directory and run these commands:
+## Hosting the API.
+Hosting the Spring Boot API is done through [Maven](https://maven.apache.org). Once installed, go to the `/restservice` directory and run these commands:
 
 Build the package (install dependencies and compile).
 ```
