@@ -1,3 +1,7 @@
+# MySQL Version
+
+The database requires MySQL version 8.0.38
+
 # Format
 
 Lochyl's database for accounts, posts, etc. is created using MySQL schema, to allow for easy insertion, modification, and access using MySQL's queries. This allows for flexibility and debugging without full overhauls of code.
