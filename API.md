@@ -1,12 +1,10 @@
 # Overview
-Because our backend database is in java and our frontend website is in javascript, translation is needed. Our solution was to use an API. There are many ways to build an API but we chose to use [Spring Boot](https://spring.io/projects/spring-boot)'s framework to help with this process. 
+Because our backend database is in java and our frontend website is in javascript, translation is needed. Our solution is to use an API. There are many ways to build an API but we chose to use [Spring Boot](https://spring.io/projects/spring-boot)'s framework to help with this process. 
 
 # Under The Hood
 There are two methods used when communicating with the website.
 - GET : Website gets data from database.
 - POST : Website posts data to database.
-
-
 
 ## Endpoints
 Endpoints are the locations where the API can be accessed. Depending on the location, the API responds differently. Below are the current (and future?) endpoints and what they do.
@@ -43,7 +41,11 @@ Endpoints are the locations where the API can be accessed. Depending on the loca
         }
         ```
 - /login (WIP)
+  - GET
+    - Passes credentials as requestParams, responds with a success or fail depending on authorization
 - /register (WIP)
+  - GET
+    - Passes credentials as requestParams, responds with a success or fail depending on authorization
 
 There are plans to better design the endpoints, either separating functionality or including requestParams
 
