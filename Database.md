@@ -1,6 +1,6 @@
 # Format
 
-Lochyl's database for accounts, posts, etc. is created using MySQL schema, to allow for easy insertion, modification, and access.
+Lochyl's database for accounts, posts, etc. is created using MySQL schema, to allow for easy insertion, modification, and access using MySQL's queries. This allows for flexibility and debugging without full overhauls of code.
 
 ## Accounts
 
