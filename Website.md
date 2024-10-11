@@ -139,11 +139,7 @@ Some outside resources are used:
   - The background that is consistent through out each page. (Found in the `body` element of `styles.css`)
 
 ## .js design
-Post
-    template
-    required data
-
-
+### index
 Because the Lochyl is a social media site, users must have the ability to see others' posts and create their own. In order for each post to appear on the home page, a template must be used so that each post's data can be inserted into the template to form a valid html element to be displayed on the home page.
 
 This process is done in `index.js`, specifically in the `createPost(postData)` function. It creates a new div element, `postDiv`, and assigns it a 'post' class. It also attaches a 'data-post-id' attribute that stores the post's id. 
@@ -152,28 +148,40 @@ const postDiv = document.createElement('div');
 postDiv.classList.add('post');
 postDiv.setAttribute('data-post-id', postData.id);
 ```
-Immediately after, `postDiv`'s inner html is set to the following html template and is filled out with `postData`'s properties using template literals. 
+Immediately after, `postDiv`'s inner html is set to the html template and is filled out with `postData`'s properties using template literals. The template is too large to put here but can be found in `index.js`.
 
 `createPost(postData)` requires that `postData` be an object with the following schema:
 ```json
 {
     "id": "integer",
     "username": "string",
-    "profilePic": "string",  // URL
+    "profilePic": "string",
     "location": "string",
-    "date": "string",  // Typically in YYYY-MM-DD format
+    "date": "string",
     "text": "string",
     "postPics": [
-        "string"  // Array of strings (URLs)
+        "string"
     ],
     "likeCount": "number",
     "dislikeCount": "number",
     "commentCount": "number"
 }
 ```
+This data is obtaining using the /posts API endpoint. It returns a list of posts, thus `createPost(postData)` is looped for each post in posts.
+```javascript
+fetch('http://localhost:8080/posts')
+        .then(response => {
+            if (!response.ok) { /* Error handling */ }
+            return response.json();
+        })
+        .then(data => {
+            data.forEach(postData => createPost(postData));
+        })
+```
 
+### login (wip)
+User accounts can be accessed through logging in.
+The default account has `user` as its username and `password` as its password.
 
-Login
-    default
-
-Register
+### register (wip)
+User accounts can be created through registration.
