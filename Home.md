@@ -33,4 +33,10 @@ mvn spring-boot:run
 
 
 ## Hosting Database.
-> Steps for hosting
+The database can be hosted on a local or remote MySQL server. IP address and login credentials are stored and can be changed in restservice/src/main/java/com/example/restservice/User.java and restservice/src/main/java/com/example/restservice/Post.java
+```
+    // default credentials
+    private static final String DB_URL = "jdbc:mysql://localhost:3306/lochyl";
+    private static final String DB_USERNAME = "root";
+    private static final String DB_PASSWORD = "password";
+```
