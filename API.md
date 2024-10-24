@@ -17,88 +17,6 @@ Website gets data from database. Preceded by `@GetMapping` in controller.
 Website posts data to database. Preceded by `@PostMapping` in controller.
 
 ## Endpoints
-Endpoints are the locations where the API can be accessed. Depending on the location, the API responds differently. Below are the current (and future?) endpoints and what they do.
-### Old
-- /posts
-  - GET
-    - Returns all posts in database. This method is used when loading the feed on the front page. (will eventually have requestParam to determine algorithm that determines a set length of chosen posts depending on the algorithm). Returns a list of post objects with the following attributes:
-        ```json
-        {
-            "id": "integer",
-            "username": "string",
-            "profilePic": "string",
-            "location": "string",
-            "date": "string",
-            "text": "string",
-            "postPics": [
-                "string"
-            ],
-            "likeCount": "number",
-            "dislikeCount": "number",
-            "commentCount": "number"
-        }
-        ```
-  - POST
-    - Submit a post to the database. This method is used when a user creates a post. Expects an object that contains the following attributes: 
-        ```json
-        {
-            "username": "string",
-            "location": "string",
-            "date": "string",
-            "text": "string",
-            "postPics": [
-                "string"
-            ]
-        }
-        ```
-- /login (WIP)
-  - GET
-    - Passes credentials as requestParams, responds with a success or fail depending on authorization
-- /register (WIP)
-  - GET
-    - Passes credentials as requestParams, responds with a success or fail depending on authorization
-
-
-### new
-- feed (GET)
-
-
-
-There are plans to better design the endpoints, either separating functionality or including requestParams
-
-
-# Resources used:
-- [spring initializr](https://start.spring.io)
-
-
-
-
-
-
-
-
-
-- Post object
-```json
-{
-    "id": "int",
-    "username": "String",
-    "profilePic": "String",
-    "location": "String",
-    "latitude": "Double",
-    "longitude": "Double",
-    "date": Timestamp,
-    "text": "String",
-    "postPics": [
-        "String"
-    ],
-    "likeCount": "number",
-    "dislikeCount": "number",
-    "commentCount": "number"
-}
-```
-
-
 - /feed (GET)  
   Get a feed depending on the given algorithm.  
   - Expects:  
@@ -116,7 +34,7 @@ There are plans to better design the endpoints, either separating functionality 
 
     Example: `/feed?algorithm=near&userLat=30&userLon=-90`  
   - Returns:  
-`List<Post>`
+    `Post[]`
 
 - /post (GET)
   Get a post given the post's id.
@@ -145,28 +63,51 @@ There are plans to better design the endpoints, either separating functionality 
     - `like`
     - `dislike`
 
-    Example: uh
+    Example: `/interaction?userId=42&postId=1337&method=add&type=like`
   - Returns:  
-    idk
+    `HttpStatus`
     
 
 - /upload (POST)  
   Upload a post.  
   - Expects:  
-    `username`
-    - any `String`
+    - `FormData`
 
-    `location`
-    - any `String`
+  - Returns  
+    `HttpStatus`
 
-    `latitude`
-    - any `Double`
+## Response Objects
+- `Post`
+  ```json
+  {
+      "id": "int",
+      "username": "String",
+      "profilePic": "String",
+      "location": "String",
+      "latitude": "Double",
+      "longitude": "Double",
+      "date": "Date",
+      "text": "String",
+      "postPics": [
+          "String"
+      ],
+      "likeCount": "int",
+      "dislikeCount": "int",
+      "commentCount": "int"
+  }
+  ```
+- `FormData`  
+  ```json
+  {
+      "username": "String",
+      "location": "String",
+      "latitude": "Double",
+      "longitude": "Double",
+      "text": "String",
+      "files": "MultipartFile[]"
+  }
+  ```
 
-    `longitude`
-    - any `Double`
+# Resources used:
+- [spring initializr](https://start.spring.io)
 
-    `text`
-    - any `String`
-
-    `files` (optional)
-    - any MultipartFile[]
