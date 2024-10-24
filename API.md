@@ -17,6 +17,34 @@ Website gets data from database. Preceded by `@GetMapping` in controller.
 Website posts data to database. Preceded by `@PostMapping` in controller.
 
 ## Endpoints
+- /post (GET)
+  Get a post given the post's id.
+  - Expects:  
+    `id`
+    - any `int`
+
+    Example: `/post?id=42`
+  - Returns:  
+    `Post`  
+    ```json
+    {
+        "id": "int",
+        "username": "String",
+        "profilePic": "String",
+        "location": "String",
+        "latitude": "Double",
+        "longitude": "Double",
+        "date": "Date",
+        "text": "String",
+        "postPics": [
+            "String"
+        ],
+        "likeCount": "int",
+        "dislikeCount": "int",
+        "commentCount": "int"
+    }
+    ```
+
 - /feed (GET)  
   Get a feed depending on the given algorithm.  
   - Expects:  
@@ -35,16 +63,6 @@ Website posts data to database. Preceded by `@PostMapping` in controller.
     Example: `/feed?algorithm=near&userLat=30&userLon=-90`  
   - Returns:  
     `Post[]`
-
-- /post (GET)
-  Get a post given the post's id.
-  - Expects:  
-    `id`
-    - any `int`
-
-    Example: `/post?id=42`
-  - Returns:  
-    `Post`
 
 - /interaction (POST)  
   Like or dislike a post.
@@ -71,42 +89,20 @@ Website posts data to database. Preceded by `@PostMapping` in controller.
 - /upload (POST)  
   Upload a post.  
   - Expects:  
-    - `FormData`
+    `FormData`
+    ```json
+    {
+        "username": "String",
+        "location": "String",
+        "latitude": "Double",
+        "longitude": "Double",
+        "text": "String",
+        "files": "MultipartFile[]"
+    }
+    ```
 
   - Returns  
     `HttpStatus`
-
-## Response Objects
-- `Post`
-  ```json
-  {
-      "id": "int",
-      "username": "String",
-      "profilePic": "String",
-      "location": "String",
-      "latitude": "Double",
-      "longitude": "Double",
-      "date": "Date",
-      "text": "String",
-      "postPics": [
-          "String"
-      ],
-      "likeCount": "int",
-      "dislikeCount": "int",
-      "commentCount": "int"
-  }
-  ```
-- `FormData`  
-  ```json
-  {
-      "username": "String",
-      "location": "String",
-      "latitude": "Double",
-      "longitude": "Double",
-      "text": "String",
-      "files": "MultipartFile[]"
-  }
-  ```
 
 # Resources used:
 - [spring initializr](https://start.spring.io)
