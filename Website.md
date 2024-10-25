@@ -2,20 +2,22 @@
 The frontend of choice is a website so that the application can be used on any smartphone, laptop, or desktop that can access the internet. Hosting is 'currently' done through Node.js (see the [Hosting Website](https://github.com/JMitchell919/csc403-Temp_Name/wiki#hosting-website) page). Our current deployment is only on a local network, but given the size of our campus's network, this isn't a problem for development. Publicly hosting the site to be available for anyone on the internet 'should' be possible, but we cannot test this since none of us can publicly host.
 
 The website currently consists of 7 pages:
-- Home
-  - The landing page and where the user's feed we be served. The user also has access buttons in the header to register, log in, log out, and create a post.
-- Register (register)
-  - Currently not functional as of writing, the user can enter their username, password, and phone number to create an account.
-- Log in
-  - Currently not functional as of writing, the user can enter their username and password to log into their account. Users will be alerted upon entering invalid credentials. The default account for testing has the credentials 'user' and 'password' for the respective username and password.
-- Logout
-  - This page only exists to make sure the user has logged out. It redirects the user back to the home page after 3 seconds.
-- Post
-  - Create a post containing text and optional pictures (not yet supported). This will be sent to the database along with other information (user info, location) and will be available to be seen in other users' feed. 
-- Profile (wip)
-  - ...
-- Settings (wip)
-  - ...
+- Index / Home (`/`)  
+  The landing page and where the user's feed we be served. The user also has access buttons in the header to register, log in, log out, and create a post.
+- Post view (`/view`)  
+  A larger view of the selected post. Access to the same options for a post from the home page but with the ability to create and see comments.
+- Register (register)  
+  Currently not functional as of writing, the user can enter their username, password, and phone number to create an account.
+- Log in (`/login`)  
+  Currently not functional as of writing, the user can enter their username and password to log into their account. Users will be alerted upon entering invalid credentials. The default account for testing has the credentials 'user' and 'password' for the respective username and password.
+- Logout (`/logout`)  
+  This page only exists to make sure the user has logged out. It redirects the user back to the home page after 3 seconds.
+- Post (`/post`)  
+  Create a post containing text and optional pictures (not yet supported). This will be sent to the database along with other information (user info, location) and will be available to be seen in other users' feed. 
+- Profile (wip)  
+  ...
+- Settings (wip)  
+  ...
 
 # Under the hood
 The site is constructed from three different files types: .html, .css, and .js.
@@ -96,23 +98,23 @@ Because the pages share some similar elements (such as the header and footer), t
 ## .css design
 A color palette needs to be decided to tie the different elements together across the different page in order to achieve a premium and satisfying feel. [coolers](https://coolors.co) was used for this purpose (discussed later). The color palette chosen is the following along with where each color is used:
 
-#2D3142 (Gunmetal)
-- Background
+- Background  
+  #2D3142 (Gunmetal)
 
-#4F5D75 (Payne's gray)
-- Header, Sections, Footer
+- Header, Sections, Footer  
+  #4F5D75 (Payne's gray)
 
-#7E8695 (Slate gray)
-- Location outline, Input fields
+- Location outline, Input fields  
+  #7E8695 (Slate gray)
 
-#FFFFFF (White)
-- Text
+- Text  
+  #FFFFFF (White)
 
-#EF8354 (Choral)
-- Buttons, Footer categories
+- Buttons, Footer categories  
+  #EF8354 (Choral)
 
-#FFA680 (Atomic tangerine)
-- Hovered buttons, Links
+- Hovered buttons, Links  
+  #FFA680 (Atomic tangerine)
 
 Since this palette and other styles are used throughout the site are consistent, a styles.css is used and shared between the pages, similar to the same method for shared html components. These are equivalently found in `/components/css`. The `:root` selector is used to declare global variables.
 
@@ -139,10 +141,10 @@ Some outside resources are used:
   - The background that is consistent through out each page. (Found in the `body` element of `styles.css`)
 
 ## .js design
-### index
+### Index / Home (`/`)
 Because the Lochyl is a social media site, users must have the ability to see others' posts and create their own. In order for each post to appear on the home page, a template must be used so that each post's data can be inserted into the template to form a valid html element to be displayed on the home page.
 
-This process is done in `index.js`, specifically in the `createPost(postData)` function. It creates a new div element, `postDiv`, and assigns it a 'post' class. It also attaches a 'data-post-id' attribute that stores the post's id. 
+This process is done in `index.js`, specifically in the `constructPost(postData)` function. It creates a new div element, `postDiv`, and assigns it a 'post' class. It also attaches a 'data-post-id' attribute that stores the post's id. 
 ```javascript
 const postDiv = document.createElement('div');
 postDiv.classList.add('post');
@@ -167,21 +169,57 @@ Immediately after, `postDiv`'s inner html is set to the html template and is fil
     "commentCount": "number"
 }
 ```
-This data is obtaining using the /posts API endpoint. It returns a list of posts, thus `createPost(postData)` is looped for each post in posts.
+This data is obtaining using the /feed API endpoint in the `constructFeed()` method. The endpoint returns a list of posts, thus `constructPost(postData)` is looped for each post in the list of posts.
 ```javascript
-fetch('http://localhost:8080/posts')
-        .then(response => {
-            if (!response.ok) { /* Error handling */ }
-            return response.json();
+async function constructFeed() {
+    ...
+    fetch('${apiDomain}:${apiPort}/feed?algorithm=${feedAlgorithm}')
+        .then(response => response.json())
+        .then(posts => {
+           posts.forEach(post => {
+                constructPost(post)
+            });
         })
-        .then(data => {
-            data.forEach(postData => createPost(postData));
-        })
+    ...
+}
 ```
+Notice that the API request requires a parameter `feedAlgorithm`. This is sent to the API that uses that parameter to derive a score for each post to order by when sending posts back to the client. Higher scores are prioritized. Generalized, the algorithms are:
+- popular  
+  score = (likes - dislikes) / (current_date - post_date)
+- hot
+  score = comments / (current_date - post_date)
+- near
+  score = 1 / sqrt((current_latitude - post_latitude)^2 + (current_longitude - post_longitude)^2)
+- recent
+  score = 1 / (current_date - post_date)
 
-### login (wip)
+### Post view (`/view`)
+The view page constructs a single post in a very similar way to the index page. In addition, it also features a comment section capable of submitting a comment and seeing others' comments. WORK ON THIS WHEN DONE
+
+### Register (`/register`) (wip)
+User accounts can be created through registration.
+WORK ON THIS WHEN DONE
+
+### Login in (`/login`) (wip)
 User accounts can be accessed through logging in.
 The default account has `user` as its username and `password` as its password.
+WORK ON THIS WHEN DONE
 
-### register (wip)
-User accounts can be created through registration.
+### Logout (`/logout`)
+Because the user login status is maintained in the browser's localStorage, all the necessary fields are cleared when the user logs out. They are also redirected to the home page after 3 seconds of logging out.
+
+### Post (`/post`)
+The post page allows the user to submit information to be constructed into a post to then be sent to the API which stores it in the database. When the user submits their post information, the fields (and some other information such as current location and date) are appended to a new `FormData` object.
+```javascript
+const formData = new FormData();
+formData.append('username', localStorage.getItem('username'));
+formData.append('text', input);
+...
+```
+Then this `formData` object is POSTed to the `/upload` endpoint.
+```javascript
+fetch(`${apiDomain}:${apiPort}/upload`, {
+    method: 'POST',
+    body: formData,
+})
+```
