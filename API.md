@@ -103,15 +103,20 @@ Website posts data to database. Preceded by `@PostMapping` in controller.
 
   - Returns  
     `HttpStatus`
-* /comment (POST) 
-Web – contains all files related to the front-end of the application (html/javascript)
-	Navigation:
-	src\assets\images – contains images that the site will reference for different fields
-src\components – contains the header and footer html files (header and footer overlay all other html files)
-src\css – contains CSS file for all webpages, css files determine the layout/structure of the html files
-src\js – contains all javascript files for the webpages, javascript handles the behaviors for the webpages, and the calling of developer defined API’s.
-src\pages - contains the html files for the application, determines what is contained within each webpage
-Tools – contains files used to tracking api usage
+- /upload (POST)  
+  Upload a post.  
+  - Expects:  
+    `FormData`
+    ```json
+    {
+        "username": "String",
+        "location": "String",
+        "latitude": "Double",
+        "longitude": "Double",
+        "text": "String",
+        "files": "MultipartFile[]"
+    }
+    ```
 
 
 # Resources used:
