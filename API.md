@@ -103,6 +103,8 @@ Website posts data to database. Preceded by `@PostMapping` in controller.
 
   - Returns  
     `HttpStatus`
+- /comment (POST)
+  Upload a comment
 
 # Resources used:
 - [spring initializr](https://start.spring.io)
