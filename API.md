@@ -125,6 +125,16 @@ Website posts data to database. Preceded by `@PostMapping` in controller.
   - Returns:  
     `HttpStatus`
 
+- /comments (GET)  
+  Upload a comment.
+    
+  - Expects:  
+    `postId`
+    - any `int`
+
+  - Returns:  
+    `List of Comments`
+
 # Resources used:
 - [spring initializr](https://start.spring.io)
 
