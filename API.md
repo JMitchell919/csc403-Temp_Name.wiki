@@ -10,11 +10,13 @@ Creates the method that the controller uses. Responsible for manipulating the ob
 - Objects
 The class for the object which are manipulated by the services. Standard java objects.
 
-There are two methods used when communicating with the website.
+There are Three methods used when communicating with the website.
 - GET:  
 Website gets data from database. Preceded by `@GetMapping` in controller.
 - POST:  
 Website posts data to database. Preceded by `@PostMapping` in controller.
+- REQUESTt:  
+Website posts data to database. Preceded by `@RequestMapping` in controller.
 
 ## Endpoints
 - /post (GET)
@@ -126,7 +128,7 @@ Website posts data to database. Preceded by `@PostMapping` in controller.
     `HttpStatus`
 
 - /comments (GET)  
-  Upload a comment.
+  Get a comment.
     
   - Expects:  
     `postId`
@@ -134,6 +136,20 @@ Website posts data to database. Preceded by `@PostMapping` in controller.
 
   - Returns:  
     `List of Comments`
+
+- /zone(REQUEST)  
+  Upload a comment.  
+  - Expects:  
+    `ComentRequestDTO`
+    
+  - Expects:  
+    `Latitude`
+    - any `double`
+
+    `Longitude`
+    - any `double`
+  - Returns:  
+    `Current Zone`
 
 # Resources used:
 - [spring initializr](https://start.spring.io)
