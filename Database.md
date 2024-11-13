@@ -13,6 +13,9 @@ Account information is stored in the 'users' table with the following data:
 * A unique user ID, generated at account creation
 * A username
 * A password, encrypted using a SHA-256 algorithm.
+* A profile picture
+* An email
+
 
 ## Posts
 
@@ -31,3 +34,28 @@ There is a separate table to store the pictures that posts may have, 'post_pics'
 * The post ID of the post it is tied to, inherited from the 'posts' table
 * A list of URLs leading to the photos
 
+There is a separate table to store the interactions for posts:
+
+* A unique ID for the photo(s)
+* The userID
+* The postID
+* The Date
+* Text
+
+There is a separate table to store the comments for posts:
+
+* A unique ID for the photo(s)
+* The postID
+* The parent comment ID
+* The username
+* Text
+* Date
+
+## GPS
+GPS Zones are stored in the database to allow for modularity:
+
+* A unique ID for the zone
+* zone name
+* longitude
+* latitude
+* zone radius
