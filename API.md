@@ -151,6 +151,35 @@ Website posts data to database. Preceded by `@RequestMapping` in controller.
   - Returns:  
     `Current Zone`
 
+- /register(POST)  
+  Create new User.  
+    
+  - Expects:  
+    `username`
+    - any `String`
+
+    `password`
+    - any `String`
+
+    `email`
+    - any `String`
+
+  - Returns:  
+    `HttpStatus`
+
+- /getUset(POST)  
+  Get User.  
+    
+  - Expects:  
+    `username`
+    - any `String`
+
+    `id`
+    - any `int`
+
+  - Returns:  
+    `User[]`
+
 # Resources used:
 - [spring initializr](https://start.spring.io)
 
