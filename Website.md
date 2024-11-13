@@ -1,21 +1,23 @@
 # Overview
 The frontend of choice is a website so that the application can be used on any smartphone, laptop, or desktop that can access the internet. Hosting is 'currently' done through Node.js (see the [Hosting Website](https://github.com/JMitchell919/csc403-Temp_Name/wiki#hosting-website) page). Our current deployment is only on a local network, but given the size of our campus's network, this isn't a problem for development. Publicly hosting the site to be available for anyone on the internet 'should' be possible, but we cannot test this since none of us can publicly host.
 
-The website currently consists of 7 pages:
+The website currently consists of 9 pages:
 - Index / Home (`/`)  
   The landing page and where the user's feed we be served. The user also has access buttons in the header to register, log in, log out, and create a post.
 - Post view (`/view`)  
   A larger view of the selected post. Access to the same options for a post from the home page but with the ability to create and see comments.
 - Register (register)  
-  Currently not functional as of writing, the user can enter their username, password, and phone number to create an account.
+  The user can enter their username, password, and email to create an account.
 - Log in (`/login`)  
-  Currently not functional as of writing, the user can enter their username and password to log into their account. Users will be alerted upon entering invalid credentials. The default account for testing has the credentials 'user' and 'password' for the respective username and password.
+  The user can enter their username and password to log into their account. Users will be alerted upon entering invalid credentials.
 - Logout (`/logout`)  
   This page only exists to make sure the user has logged out. It redirects the user back to the home page after 3 seconds.
 - Post (`/post`)  
   Create a post containing text and optional pictures (not yet supported). This will be sent to the database along with other information (user info, location) and will be available to be seen in other users' feed. 
-- Profile (wip)  
-  ...
+- Profile (`/profile`)  
+  Displays the user information of the currently logged in profile, as well as the posts that the user has created
+- Confirm (`/confirm`)  
+  Works in tandem with register, the user can input a code to verify their account.
 - Settings (wip)  
   ...
 
@@ -196,11 +198,11 @@ Notice that the API request requires a parameter `feedAlgorithm`. This is sent t
 ### Post view (`/view`)
 The view page constructs a single post in a very similar way to the index page. In addition, it also features a comment section capable of submitting a comment and seeing others' comments.
 
-### Register (`/register`) (wip)
+### Register (`/register`) 
 User accounts can be created through registration.
 registration consists of 2 parts: First the getUser api willl query the database to see if the username already exists within the system. If it does not, the username, password, and email will be passed into the /register api with will return an HTTPStatus response upon success or failure.
 
-### Login in (`/login`) (wip)
+### Login in (`/login`) 
 User accounts can be accessed through logging in.
 When logging in the /getUser api will query the user database to see if the user exists in the system. If they do it will then compare the password associated with the user to the one that was input. Upon successfully clearing both requirements, the LoggedIn status is set to True with the Username displayed for the user.
 
@@ -209,6 +211,13 @@ Because the user login status is maintained in the browser's localStorage, all t
 
 ### Post (`/post`)
 The post page allows the user to submit information to be constructed into a post to then be sent to the API which stores it in the database. When the user submits their post information, the fields (and some other information such as current location and date) are appended to a new `FormData` object.
+
+### Profile (`/profile`)
+The profile page allows the user to view their current user information: Display name, user name, email, profile picture, follower count, following count, total posts count, total like count, total dislike count, this is accomplished via the /getUser endpoint. It also constructs a modified feed using 
+the user's username, using the /feed endpoint.
+
+### Confirm (`/confirm`) (WIP)
+Functionality for confirm has been temporality removed due to a network issue on LATech campus. 
 ```javascript
 const formData = new FormData();
 formData.append('username', localStorage.getItem('username'));
