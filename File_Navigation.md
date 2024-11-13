@@ -1,6 +1,6 @@
 >#  File Structure/Navigation
 
-> The application is split into 3 main File paths: Database, restservice, and web.
+> The application is split into 3 main file paths: Database, restservice, and web.
 
 > ## database - Contains MySQL database code, and java code used for interaction testing.
 
