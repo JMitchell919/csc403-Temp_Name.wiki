@@ -167,7 +167,7 @@ Website posts data to database. Preceded by `@RequestMapping` in controller.
   - Returns:  
     `HttpStatus`
 
-- /getUset(POST)  
+- /getUser(GET)  
   Get User.  
     
   - Expects:  
