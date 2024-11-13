@@ -103,21 +103,27 @@ Website posts data to database. Preceded by `@PostMapping` in controller.
 
   - Returns  
     `HttpStatus`
-- /upload (POST)  
-  Upload a post.  
-  - Expects:  
-    `FormData`
-    ```json
-    {
-        "username": "String",
-        "location": "String",
-        "latitude": "Double",
-        "longitude": "Double",
-        "text": "String",
-        "files": "MultipartFile[]"
-    }
-    ```
 
+- /comment (POST)  
+  Upload a comment.  
+  - Expects:  
+    `ComentRequestDTO`
+    
+  - Expects:  
+    `postId`
+    - any `int`
+
+    `ParentId`
+    - any `int`
+
+    `Username`
+    - any `String`
+
+    `Text`
+    - any `String`
+    ```
+  - Returns:  
+    `HttpStatus`
 
 # Resources used:
 - [spring initializr](https://start.spring.io)
