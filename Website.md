@@ -194,19 +194,18 @@ Notice that the API request requires a parameter `feedAlgorithm`. This is sent t
   score = 1 / (current_date - post_date)
 
 ### Post view (`/view`)
-The view page constructs a single post in a very similar way to the index page. In addition, it also features a comment section capable of submitting a comment and seeing others' comments. WORK ON THIS WHEN DONE
+The view page constructs a single post in a very similar way to the index page. In addition, it also features a comment section capable of submitting a comment and seeing others' comments.
 
 ### Register (`/register`) (wip)
 User accounts can be created through registration.
-WORK ON THIS WHEN DONE
+registration consists of 2 parts: First the getUser api willl query the database to see if the username already exists within the system. If it does not, the username, password, and email will be passed into the /register api with will return an HTTPStatus response upon success or failure.
 
 ### Login in (`/login`) (wip)
 User accounts can be accessed through logging in.
-The default account has `user` as its username and `password` as its password.
-WORK ON THIS WHEN DONE
+When logging in the /getUser api will query the user database to see if the user exists in the system. If they do it will then compare the password associated with the user to the one that was input. Upon successfully clearing both requirements, the LoggedIn status is set to True with the Username displayed for the user.
 
 ### Logout (`/logout`)
-Because the user login status is maintained in the browser's localStorage, all the necessary fields are cleared when the user logs out. They are also redirected to the home page after 3 seconds of logging out.
+Because the user login status is maintained in the browser's localStorage, all the necessary fields are cleared when the user logs out. They are also redirected to the home page after 3 seconds of logging out. 
 
 ### Post (`/post`)
 The post page allows the user to submit information to be constructed into a post to then be sent to the API which stores it in the database. When the user submits their post information, the fields (and some other information such as current location and date) are appended to a new `FormData` object.
